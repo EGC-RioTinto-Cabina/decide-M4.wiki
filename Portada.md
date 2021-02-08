@@ -1,6 +1,6 @@
 # Decide-Single-Tinto-Cabina
 
-* Grupo 1 (1 o 2 según sea mañana o tarde)
+* Grupo 1 
 * Curso escolar: 2020/2021
 * Asignatura: Evolución y gestión de la configuración
 * Milestone en el que se entrega la documentación: M4
