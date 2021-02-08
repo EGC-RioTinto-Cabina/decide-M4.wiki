@@ -4,7 +4,7 @@
 * Asignatura: Evolución y gestión de la configuración
 * Milestone en el que se entrega la documentación: M4
 
-## Miembros del grupo: 
+## Miembros del equipo: 
 * Alférez Richarte, Álvaro Jesús
 * Cáceres Romero, David
 * España González, Elena
