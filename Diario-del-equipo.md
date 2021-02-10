@@ -114,10 +114,10 @@ José Joaquín Rojas Romero | X
 ### Resumen de la reunión:
 Iniciamos esta reunión abarcando el objetivo principal por el que se realiza, que es la forma de proceder dada la incapacidad del grupo Decide-Full-Tinto-Votaciones para hacer un trabajo en conjunto con el resto de grupos y, por decisión unánime, concluimos en no desplegar en el repositorio general de los cuatro grupos debido a que este grupo era quien debía encargarse de la transmisión de datos clave para el proyecto y no han realizado tal tarea. Por ello, las tareas de nuestro proyecto cuyos datos debían ser entregados desde el módulo de votación han sufrido serias modificaciones y retrasos hasta el punto de tener que inmiscuirnos personalmente en un módulo ajeno al nuestro. A pesar de estas dificultades, se ha solventado lo mejor posible dadas nuestras capacidades y se ha proseguido correctamente con el resto de la planificación y tareas. Como próximos pasos y para preparar la entrega del día 18, concluimos en mantener una buena comunicación interna para evitar conflictos entre ramas y código e ir preparando lentamente toda la documentación a entregar. 
 
-## Acta 2021-03:
+## Acta 2021-04:
 Acta | Fecha | Hora de comienzo | Hora de fin
 ------|---------------|------------|--------------
-5 | 02/02/2021 | 12:00h | 14:00h
+6 | 07/02/2021 | 12:00h | 13:00h
 
 Nombre | Asistencia 
 ------|---------------
@@ -126,13 +126,33 @@ David Cáceres Romero | X
 Álvaro Jesús Alférez Richarte | X 
 Alejandro González Martín | X 
 Laura Portillo Soler | X 
-José Joaquín Rojas Romero | X 
+José Joaquín Rojas Romero |  
 
 ### Acuerdos tomados:
-* Acuerdo 2021-03-01: Planificación del milestone M4.
-* Acuerdo 2021-03-02: Fin del trabajo por parejas debido a que estas tareas no requerirán la supervisión de dos personas.
-* Acuerdo 2021-03-03: Reparto de las tareas de implementar las interfaces de votación y las propias votaciones que anteriormente no se pudieron realizar.
-* Acuerdo 2021-03-04: Creación de un nuevo repositorio para eliminar el fallo que impedía desplegar en Docker y Heroku e integrar con Travis.
+* Acuerdo 2021-04-01: Nuevo reparto de tareas debido a la renuncia de José Joaquín.
 
 ### Resumen de la reunión:
-Esta reunión se convierte en prioritaria debido a la mala calificación recibida en el Milestone M3. Hacemos una "Retrospectiva" en la que analizamos que ha salido mal anteriormente, concluyendo que la mala gestión con el grupo de votaciones y la obligación de tener que meter a mano los datos que les correspondían a ellos ha sido el mayor inconveniente ya que producía un fallo que impedía, entre otras cosas, desplegar en docker e integrar con Travis. Por ello, decidimos hacer también cierta parte del módulo de votación para este entregable y solventar los problemas previos que el profesor nos indicó en las aclaraciones del milestone. Planeamos otra reunión previa a la entrega para hacer una supervisión general del proyecto y planear el vídeo que hay que realizar.
+La reunión fue de carácter urgente debido a que el miembro del equipo José Joaquín anunció que se negaba a realizar el trabajo asignado alegando que para él tenían más prioridad otras asignaturas. Por ello, se realiza un nuevo reparto de tareas para cubrir el hueco que deja y que, afortunadamente, no influye demasiado en el resto del procedimiento del entregable.
+
+## Acta 2021-05:
+Acta | Fecha | Hora de comienzo | Hora de fin
+------|---------------|------------|--------------
+7 | 10/02/2021 | 17:00h | 20:00h
+
+Nombre | Asistencia 
+------|---------------
+Elena España González | X 
+David Cáceres Romero | X 
+Álvaro Jesús Alférez Richarte | X 
+Alejandro González Martín | X 
+Laura Portillo Soler | X 
+José Joaquín Rojas Romero |  
+
+### Acuerdos tomados:
+* Acuerdo 2021-04-01: Revisión general del código.
+* Acuerdo 2021-04-02: Montaje del vídeo a entregar.
+* Acuerdo 2021-04-03: Envío del formulario para participar en el milestone M4.
+
+
+### Resumen de la reunión:
+Esta última reunión se realizó para pulir los últimos detalles del proyecto, entre los que se incluyen el vídeo a entregar, el formulario y un pulido general de la documentación de la wiki añadiendo algunos apartados de aclaración para el profesorado en el que comentaremos algunas cuestiones a tener en cuenta para nuestro proyecto.
