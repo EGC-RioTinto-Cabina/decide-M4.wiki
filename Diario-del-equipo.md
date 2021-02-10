@@ -60,8 +60,8 @@ Laura Portillo Soler | X
 Jose Joaquín Rojas Romero | X 
 
 ### Acuerdos tomados:
-* Acuerdo 2020-01-01: Avance de las tareas ya propuestas para la siguiente reunión.
-* Acuerdo 2020-01-02: Gestión de la propuesta de integración continua para con el resto de grupos.
+* Acuerdo 2020-02-01: Avance de las tareas ya propuestas para la siguiente reunión.
+* Acuerdo 2020-02-02: Gestión de la propuesta de integración continua para con el resto de grupos.
 
 ### Resumen de la reunión:
 Para esta reunión cada pareja venía habiendo tenido ya una previa toma de contacto con lo que abarca el proyecto Decide y trabajar sobre el mismo para poder poner en común diversos problemas o cuestiones que hubieran surgido en este proceso. Entre los muchos problemas del manejo del propio proyecto, destaca especialmente que muchos de los integrantes no habían estudiado nunca python ni mucho menos django y que esto provocaba que la mayoría de conflictos a los que se enfrentaba se diesen más debido al hecho de manejar un sistema desconocido que a problemas de organización interna, de los cuales no hubo ninguno digno de mención.
@@ -83,15 +83,15 @@ Laura Portillo Soler | X
 José Joaquín Rojas Romero | X 
 
 ### Acuerdos tomados:
-* Acuerdo 2020-01-01: Planificación de soluciones alternativas para presentar al profesor en la defensa.
-* Acuerdo 2020-01-02: Preparación de la defensa del día 7 de Enero.
+* Acuerdo 2021-01-01: Planificación de soluciones alternativas para presentar al profesor en la defensa.
+* Acuerdo 2021-01-02: Preparación de la defensa del día 7 de Enero.
 
 ### Resumen de la reunión:
 Comenzamos la reunión poniendo en común lo que cada pareja ha avanzado en su parte de cara a la defensa del día 7 de Enero. El mayor problema con el que nos encontramos es que, mientras unas parejas han podido avanzar, otras apenas han podido hacer nada debido a la falta de coordinación con otros grupos (de Decide-Full-Tinto-Votacion, concretamente) de los que ciertos componentes de cabina depende. Por ello, decidimos comentarle al profesor este problema y plantear soluciones alternativas. 
 Pasamos a comentar algunos de los problemas que se nos presentaron durante nuestras tareas más allá de la ya comentada falta de datos, aunque estos problemas resultaron ser de poca envergadura y pudieron solucionarse sin dificultades al ponerlos en común. Una vez aclarado estos puntos, procedimos a revisar los datos que llevábamos hasta el momento en temas de commits, issues y demás material valorado en los criterios de la asignatura para comprobar si realizamos un buen trabajo en ese aspecto. 
 Finalizamos la reunión planteando los próximos pasos a seguir y comentando que, dependiendo de lo que el profesor considere en la defensa, veríamos la posibilidad de hacer algunos cambios en la planificación siempre que estos puedan realizarse antes de la entrega M3 del día 18 de Enero.
 
-## Acta 4:
+## Acta 2021-02:
 Acta | Fecha | Hora de comienzo | Hora de fin
 ------|---------------|------------|--------------
 4 | 13/01/2021 | 18:00h | 20:00h
@@ -106,10 +106,33 @@ Laura Portillo Soler | X
 José Joaquín Rojas Romero | X 
 
 ### Acuerdos tomados:
-* Acuerdo 2020-01-01: Resolución del conflicto con Decide-Full-Tinto-Votaciones.
-* Acuerdo 2020-01-02: Inserción manual de datos de votaciones para poder realizar las interfaces de las mismas.
-* Acuerdo 2020-01-03: Planificación del vídeo a realizar para la entrega del día 18.
-* Acuerdo 2020-01-04: Finalización de las tareas pendientes.
+* Acuerdo 2021-02-01: Resolución del conflicto con Decide-Full-Tinto-Votaciones.
+* Acuerdo 2021-02-02: Inserción manual de datos de votaciones para poder realizar las interfaces de las mismas.
+* Acuerdo 2021-02-03: Planificación del vídeo a realizar para la entrega del día 18.
+* Acuerdo 2021-02-04: Finalización de las tareas pendientes.
 
 ### Resumen de la reunión:
 Iniciamos esta reunión abarcando el objetivo principal por el que se realiza, que es la forma de proceder dada la incapacidad del grupo Decide-Full-Tinto-Votaciones para hacer un trabajo en conjunto con el resto de grupos y, por decisión unánime, concluimos en no desplegar en el repositorio general de los cuatro grupos debido a que este grupo era quien debía encargarse de la transmisión de datos clave para el proyecto y no han realizado tal tarea. Por ello, las tareas de nuestro proyecto cuyos datos debían ser entregados desde el módulo de votación han sufrido serias modificaciones y retrasos hasta el punto de tener que inmiscuirnos personalmente en un módulo ajeno al nuestro. A pesar de estas dificultades, se ha solventado lo mejor posible dadas nuestras capacidades y se ha proseguido correctamente con el resto de la planificación y tareas. Como próximos pasos y para preparar la entrega del día 18, concluimos en mantener una buena comunicación interna para evitar conflictos entre ramas y código e ir preparando lentamente toda la documentación a entregar. 
+
+## Acta 2021-03:
+Acta | Fecha | Hora de comienzo | Hora de fin
+------|---------------|------------|--------------
+5 | 02/02/2021 | 12:00h | 14:00h
+
+Nombre | Asistencia 
+------|---------------
+Elena España González | X 
+David Cáceres Romero | X 
+Álvaro Jesús Alférez Richarte | X 
+Alejandro González Martín | X 
+Laura Portillo Soler | X 
+José Joaquín Rojas Romero | X 
+
+### Acuerdos tomados:
+* Acuerdo 2021-03-01: Planificación del milestone M4.
+* Acuerdo 2021-03-02: Fin del trabajo por parejas debido a que estas tareas no requerirán la supervisión de dos personas.
+* Acuerdo 2021-03-03: Reparto de las tareas de implementar las interfaces de votación y las propias votaciones que anteriormente no se pudieron realizar.
+* Acuerdo 2021-03-04: Creación de un nuevo repositorio para eliminar el fallo que impedía desplegar en Docker y Heroku e integrar con Travis.
+
+### Resumen de la reunión:
+Esta reunión se convierte en prioritaria debido a la mala calificación recibida en el Milestone M3. Hacemos una "Retrospectiva" en la que analizamos que ha salido mal anteriormente, concluyendo que la mala gestión con el grupo de votaciones y la obligación de tener que meter a mano los datos que les correspondían a ellos ha sido el mayor inconveniente ya que producía un fallo que impedía, entre otras cosas, desplegar en docker e integrar con Travis. Por ello, decidimos hacer también cierta parte del módulo de votación para este entregable y solventar los problemas previos que el profesor nos indicó en las aclaraciones del milestone. Planeamos otra reunión previa a la entrega para hacer una supervisión general del proyecto y planear el vídeo que hay que realizar.
