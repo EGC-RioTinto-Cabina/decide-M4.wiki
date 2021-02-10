@@ -1,3 +1,5 @@
+# Aclaraciones inciales
+
 ## Resumen ejecutivo
 
 
