@@ -106,8 +106,10 @@ Laura Portillo Soler | X
 José Joaquín Rojas Romero | X 
 
 ### Acuerdos tomados:
-* Acuerdo 2020-01-01: Planificación de soluciones alternativas para presentar al profesor en la defensa.
-* Acuerdo 2020-01-02: Preparación de la defensa del día 7 de Enero.
+* Acuerdo 2020-01-01: Resolución del conflicto con Decide-Full-Tinto-Votaciones.
+* Acuerdo 2020-01-02: Inserción manual de datos de votaciones para poder realizar las interfaces de las mismas.
+* Acuerdo 2020-01-03: Planificación del vídeo a realizar para la entrega del día 18.
+* Acuerdo 2020-01-04: Finalización de las tareas pendientes.
 
 ### Resumen de la reunión:
-Afrontamos esta reunión abarcando el objetivo principal por el que se realiza, que es la forma de proceder dada la incapacidad del grupo Decide-Full-Tinto-Votaciones para hacer un trabajo en conjunto con el resto de grupos y, por decisión unánime, concluimos en no desplegar en el repositorio general de los cuatro grupos debido a que este grupo era quien debía encargarse de la transmisión de datos clave para el proyecto y no han realizado tal tarea. Por ello, las tareas de nuestro proyecto cuyos datos debían ser entregados desde el módulo de votación han sufrido serias modificaciones y retrasos hasta el punto de tener que inmiscuirnos personalmente en un módulo ajeno al nuestro. A pesar de estas dificultades, se ha solventado lo mejor posible dadas nuestras capacidades y se ha proseguido correctamente con el resto de la planificación y tareas. Como próximos pasos y para preparar la entrega del día 18, concluimos en mantener una buena comunicación interna para evitar conflictos entre ramas y código e ir preparando lentamente toda la documentación a entregar. 
+Iniciamos esta reunión abarcando el objetivo principal por el que se realiza, que es la forma de proceder dada la incapacidad del grupo Decide-Full-Tinto-Votaciones para hacer un trabajo en conjunto con el resto de grupos y, por decisión unánime, concluimos en no desplegar en el repositorio general de los cuatro grupos debido a que este grupo era quien debía encargarse de la transmisión de datos clave para el proyecto y no han realizado tal tarea. Por ello, las tareas de nuestro proyecto cuyos datos debían ser entregados desde el módulo de votación han sufrido serias modificaciones y retrasos hasta el punto de tener que inmiscuirnos personalmente en un módulo ajeno al nuestro. A pesar de estas dificultades, se ha solventado lo mejor posible dadas nuestras capacidades y se ha proseguido correctamente con el resto de la planificación y tareas. Como próximos pasos y para preparar la entrega del día 18, concluimos en mantener una buena comunicación interna para evitar conflictos entre ramas y código e ir preparando lentamente toda la documentación a entregar. 
