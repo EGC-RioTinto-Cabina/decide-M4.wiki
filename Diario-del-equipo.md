@@ -20,7 +20,7 @@
 * Total de tiempo empleado en reuniones virtuales: 5
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
-## Acta 1:
+## Acta 2020-01:
 Acta | Fecha | Hora de comienzo | Hora de fin
 ------|---------------|------------|--------------
 1 | 21/12/2020 | 18:30h | 19:30h
@@ -34,14 +34,14 @@ Alejandro González Martín | X
 Laura Portillo Soler | X 
 Jose Joaquín Rojas Romero | X 
 
-## Contenido acta 1:
-Se decide repartir las tareas por parejas para facilitar la resolución de problemas implementando las mejoras.
-Las parejas que se deciden son Laura Portillo Soler y Elena España González, José Joaquín Rojas Romero y  Álvaro JesúsAlférez Richarte, David Cáceres Romero y Alejandro González Martín.
+### Acuerdos tomados:
+* Acuerdo 2020-01-01: Se decide trabajar en parejas.
+* Acuerdo 2020-01-02: Tarea de modificación del CSS general de la página y sistema de guiado para votación asignado a la pareja David-Alejandro.
+* Acuerdo 2020-01-03: Tarea de implementación de la interfaz de votación si/no asignado a la pareja Laura-Elena.
+* Acuerdo 2020-01-04: Tarea de implementación de la interfaz de multirrespuesta asignado a la pareja José-Álvaro.
 
-Se reparten las siguientes tareas:
-Laura Portillo Soler y Elena España González -> Implementación si/no
-José Joaquín Rojas Romero y  Álvaro JesúsAlférez Richarte -> Implementación multirespuesta
-David Cáceres Romero y Alejandro González Martín -> Modificación del CSS
+### Resumen de la reunión:
+Primera toma de contacto del grupo interno de trabajo. Se decide repartir las tareas por parejas para facilitar la resolución de problemas implementando las mejoras. Las parejas que se deciden son Laura Portillo Soler y Elena España González, José Joaquín Rojas Romero y  Álvaro Jesús Alférez Richarte, David Cáceres Romero y Alejandro González Martín.
 
 
 ## Acta 2:
