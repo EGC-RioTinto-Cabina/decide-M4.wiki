@@ -13,11 +13,11 @@
 * Rojas Romero, José Joaquín
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: 5
+* Total de reuniones: 7
 * Total de reuniones presenciales: 0
-* Total de reuniones virtuales: 5
+* Total de reuniones virtuales: 7
 * Total de tiempo empleado en reuniones presenciales: 0
-* Total de tiempo empleado en reuniones virtuales: 5
+* Total de tiempo empleado en reuniones virtuales: 11.5h
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## Acta 2020-01:
@@ -129,11 +129,11 @@ Laura Portillo Soler | X
 José Joaquín Rojas Romero | X 
 
 ### Acuerdos tomados:
-* Acuerdo 2021-05-01: Planificación del milestone M4.
-* Acuerdo 2021-05-02: Reparto de tareas y mejoras de cara a la siguiente reunión.
-* Acuerdo 2021-05-03: Finalización del trabajo por parejas de algunas de las parejas debido a la escasez de tareas que requieren la supervisión de dos personas.
-* Acuerdo 2021-05-04: Desarrollo de ciertas partes del módulo de votación para la implementación de su interfaz correspondiente.
-* Acuerdo 2021-05-05: Creación de un nuevo repositorio para la solución de los fallos provocados por el módulo de votación.
+* Acuerdo 2021-03-01: Planificación del milestone M4.
+* Acuerdo 2021-03-02: Reparto de tareas y mejoras de cara a la siguiente reunión.
+* Acuerdo 2021-03-03: Finalización del trabajo por parejas de algunas de las parejas debido a la escasez de tareas que requieren la supervisión de dos personas.
+* Acuerdo 2021-03-04: Desarrollo de ciertas partes del módulo de votación para la implementación de su interfaz correspondiente.
+* Acuerdo 2021-03-05: Creación de un nuevo repositorio para la solución de los fallos provocados por el módulo de votación.
 
 ### Resumen de la reunión:
 Nos reunimos tras las notas recibidas en el entregable M3, realizando una "Retrospectiva" para entender completamente qué ha fallado en el entregable para haber obtenido tal nota. Concluimos que el mayor problema fue el tener que meter los datos de votación a mano ya que esto generó fallos que posteriormente impidieron el despliegue de la aplicación en heroku y docker, entre otras cosas. Por ello concluimos que lo mejor será cambiar nosotros mismos el módulo de votación para adaptarlo a nuestras necesidades. Repartimos más tareas menores y acordamos tenerlo todo listo para la siguiente reunión.
@@ -153,9 +153,6 @@ Laura Portillo Soler | X
 José Joaquín Rojas Romero |  
 
 ### Acuerdos tomados:
-* Acuerdo 2021-04-01: Nuevo reparto de tareas debido a la renuncia de José Joaquín.
-* Acuerdo 2021-04-01: Nuevo reparto de tareas debido a la renuncia de José Joaquín.
-* Acuerdo 2021-04-01: Nuevo reparto de tareas debido a la renuncia de José Joaquín.
 * Acuerdo 2021-04-01: Nuevo reparto de tareas debido a la renuncia de José Joaquín.
 
 ### Resumen de la reunión:
