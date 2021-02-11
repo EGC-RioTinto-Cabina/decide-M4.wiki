@@ -268,7 +268,7 @@ def peticionCensoAdmin(request):
 			context['listaVacia'] = True
 		return render(request, "booth/peticionCensoAdmin.html", context)
 ```
-#Vista de cabina
+# Vista de cabina
 
 La clase BoothView de views.py se ha actualizado para poder recibir los datos de votaciones adecuadamente
 ```
