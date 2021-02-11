@@ -2,7 +2,7 @@
 
 ## Resumen ejecutivo
 
-### Para el M3: 
+### Milestone 3: 
 
 Alejandro y David: Se han encargado de modificar el css en general de la página, además de implementar un sistema guiado para votar. También han implementado un registro y login propios y la posibilidad de hacer peticiones de usuarios para ser censados.
 
@@ -10,7 +10,7 @@ Elena y Laura: Lectura de json, parseo de fecha y hora de votaciones, implementa
 
 Álvaro y José Joaquín: Creación de cliente de escritorio en PyCharm utilizando GTK+ 3, colaboración con el desarrollo de la multirespuesta, creación de una ventana "About" del grupo y Documentación.
 
-### Para el M4:
+### Milestone 4:
 
 David: Se ha encargado de actualizar el nuevo repositorio de GitHub con el contenido desarrollado en el Milestone 3, de la integración de Travis en el proyecto y el despliegue de éste en Docker.
 
