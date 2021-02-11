@@ -431,11 +431,11 @@ El cliente utiliza llamadas a la API como metodo de comunicación con esta, desd
 ```
 En cuanto al funcionamiento, el cliente de escritorio esta pensado para ser utilizado desde una cabina de votación, por lo que por defecto ocupa toda la pantalla. La primera pantalla nos muestra el formulario de log in en el cual introducir nuestros datos y el identificador de la votación.
 
-![ImagenLoginEscritorio](https://ibb.co/mCHfXWt)
+![ImagenLoginEscritorio](https://i.ibb.co/xSMxfTG/Captura-de-pantalla-de-2021-02-11-22-39-07.png)
 
 Una vez accedida a la votación, se nos abrirá una pantalla para poder responder a las preguntas encuestadas. Al realizar click en el botón de enviar, este se modificará con un mensaje en cual al pulsar de nuevo nos cerrará la pantalla y podremos acceder a otra votación.
 
-![ImagenVotingEscritorio](https://ibb.co/vJJ8r7X)
+![ImagenVotingEscritorio](https://i.ibb.co/tbb5N7L/Captura-de-pantalla-de-2021-02-11-22-40-42.png)
 
 ***
 ### Visión global del proceso de desarrollo 
