@@ -1,6 +1,6 @@
 # Aclaraciones inciales
 * Como puede comprobarse, se ha creado un repositorio nuevo específico para este milestone debido a varios fallos con el anterior. Para ver los enlaces del anterior milestone, puede acceder a la sección [Enlaces de interés](https://github.com/EGC-RioTinto-Cabina/decide-M4/wiki/Portada#enlaces-de-inter%C3%A9s) de la portada.
-* Como puede verse en la sección [Miembros del equipo](https://github.com/EGC-RioTinto-Cabina/decide-M4/wiki/Portada#miembros-del-equipo) de la portada, nuestro compañero José Joaquín ha recibido un 0 en cuanto al nivel de implicación debido a que declaró 6 días antes de la entrega que no se presentaría a este milestone debido a que prioriza otras asignaturas.
+* Como puede verse en la sección [Miembros del equipo](https://github.com/EGC-RioTinto-Cabina/decide-M4/wiki/Portada#miembros-del-equipo) de la portada, nuestro compañero José Joaquín ha recibido un 0 en cuanto al nivel de implicación debido a que declaró 6 días antes de la entrega que no se presentaría a este milestone ya que quería priorizar otras asignaturas antes que esta.
 ## Resumen ejecutivo
 
 ### Milestone 3: 
