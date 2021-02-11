@@ -30,7 +30,7 @@ Todos: Llegamos al acuerdo de hacer un buen desarrollo de la documentación del 
 ***
 
 ### Indicadores del proyecto
-
+Los commits e issues han sido obtenidos mediante la propia información que ofrece github en sus secciones de Insights e Issues respectivamente, mientras que para el número de horas y líneas de código se ha hecho una aproximación de lo que creemos que puede haberse dado.
 
 Miembro del equipo | Horas| Commits | LoC | Test | Issues | Nivel de Implicación | Incremento |
 -------------------|------|---------|-----|------|--------|----------------------|--------------
