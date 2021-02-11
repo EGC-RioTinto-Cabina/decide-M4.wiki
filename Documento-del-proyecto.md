@@ -362,7 +362,7 @@ class VotingView(generics.ListCreateAPIView):
 ```
 # Clientes de Escritorio
 El cliente de escritorio se ha desarrollado en GTK+ 3 con la ayuda de Glade para facilitar la interfaz gráfica. Podemos ver como al inicialo se ejecuta main.ui desarrollado en Glade para el formulario de log in.
-'''
+```
     def __init__(self):
         django.contrib.auth.hashers.settings.configure()
 
@@ -373,9 +373,9 @@ El cliente de escritorio se ha desarrollado en GTK+ 3 con la ayuda de Glade para
         window = self.builder.get_object('window')
         window.show_all()
         window.fullscreen()
-'''
+```
 Main.ui utiliza un sistema de etiquetas xml para poder ser llamado correctamente desde Gtk.Builder. A continuación se muestra la estructura básica que contiene junto a la primera entrada que correspende al username.
-'''
+```
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated with glade 3.18.3 -->
 <interface>
@@ -415,9 +415,9 @@ Main.ui utiliza un sistema de etiquetas xml para poder ser llamado correctamente
             <property name="position">1</property>
           </packing>
         </child>
-'''
+```
 El cliente utiliza llamadas a la API como metodo de comunicación con esta, desde la solicitud de un token en el metodo login hasta el envio y cierre de la respuesta a la voting.
-'''
+```
     def login(self, username, password):
         url = 'http://127.0.0.1:8000/gateway/authentication/login/'
         payload = {'username': username, 'password': password}
@@ -428,11 +428,11 @@ El cliente utiliza llamadas a la API como metodo de comunicación con esta, desd
             return r.json()["token"]
         else:
             return None
-'''
+```
 En cuanto al funcionamiento, el cliente de escritorio esta pensado para ser utilizado desde una cabina de votación, por lo que por defecto ocupa toda la pantalla. La primera pantalla nos muestra el formulario de log in en el cual introducir nuestros datos y el identificador de la votación.
-
+![ImagenLoginEscritorio](https://ibb.co/mCHfXWt)
 Una vez accedida a la votación, se nos abrirá una pantalla para poder responder a las preguntas encuestadas. Al realizar click en el botón de enviar, este se modificará con un mensaje en cual al pulsar de nuevo nos cerrará la pantalla y podremos acceder a otra votación.
-
+![ImagenVotingEscritorio](https://ibb.co/vJJ8r7X)
 
 ***
 ### Visión global del proceso de desarrollo 
