@@ -45,7 +45,7 @@ España González, Elena |80 |19 |260 |5  |8  | Organización | Parseo de json d
 González Martín, Alejandro |65 |15 |290 |6 |16  | Asistencia | **M3:** Implementados los HTML de las vistas de registro, welcome, Log-In, petición de censo para usuarios y cancelación de peticiones para administradores, además de la creación de los documentos CSS correspondientes a dichas vistas. **M4:** Implementación de cabina para votación multirrespuesta.
 Portillo Soler, Laura nivel |85|20 |250 |5 |12  | Organización |**M3:** Parseo de json de preguntas, implementación de votación de tipo si/no y multirespuestas en la página de cabina. Página de confirmación de la votación y planteada la traducción de la página. **M4:** Implementación de cabina para votación si/no, cambios en modelos de votación y despliegue en Heroku.
 Rojas Romero, José Joaquín nivel | 12 | 4 | 60 | 0 |2 | Asistencia | Página "About" con información a cerca del proyecto y documentación.
-**TOTAL** | 342 | 86 | 1.590 | 22 | 63
+**TOTAL** | 389 | 101 | 1.750 | 28 | 72
 
 ***
 
