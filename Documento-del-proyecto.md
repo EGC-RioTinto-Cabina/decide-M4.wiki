@@ -614,34 +614,18 @@ git push heroku master
 ***
 ## Proceso definido para las entregas:
 
-Para esta entrega pretendemos tener todo el código en la rama "master" de nuestro proyecto en GitHub y toda la documentación del mismo en el apartado Wiki del repositorio de Cabina. En cuando al proceso de entrega pretendemos tenerlo todo actualizado y realizar el envío tal y como se pide en la entrega del M3.
-
-
+Se realizará una revisión en conjunto del proyecto previo al formulario de entrega que se encuentra en la wiki de egc en la que se comprobará el correcto funcionamiento del código de la rama master. Se hará el montaje final del vídeo y una revisión (de nuevo en conjunto) del mismo para asegurarse de que se pueden comprobar los cambios realizados con respecto al M3 correctamente. Por último, se rellenará el formulario para la entrega. Como podemos comprobar, todo este proceso se realiza una vez el resto de tareas han sido finalizadas, por lo que solamente se pondrá en práctica en la fase final del proyecto.
 ***
-
-
 
 ## Política de nombrado e identificación de los entregables:
 
-Los nombres de los recursos necesarios siguen un modelo estándar en cuanto sistema de nombrado, pues todos los nombres son tal cual hacen referencia en el formato de la entrega. En nuestro repositorio podrán encontrar la aplicación y la documentación del M4.
-
-_Repositorio GitHub de RioTinto/Cabina:_ **https://github.com/EGC-RioTinto-Cabina/decide-1**
+Los nombres de los recursos necesarios siguen un modelo estándar en cuanto sistema de nombrado, pues todos los nombres son tal cual hacen referencia en el formato de la entrega. En nuestro repositorio podrán encontrar la aplicación y la documentación del M4 y los enlaces importantes en su propia sección [Enlaces de interés](https://github.com/EGC-RioTinto-Cabina/decide-M4/wiki/Portada#enlaces-de-inter%C3%A9s).
 
 
-_Wiki del proyecto:_ **https://github.com/EGC-RioTinto-Cabina/decide-1/wiki/Decide-RioTinto-Cabina**
+En caso de enviar un fichero con la anterior información, este se llamará: **M4_Cabina_20_21.pdf**
 
 
-_Diario del equipo:_ **https://github.com/EGC-RioTinto-Cabina/decide-1/wiki/Diario-del-Equipo**
-
-
-_Documento del proyecto:_ **https://github.com/EGC-RioTinto-Cabina/decide-1/wiki/Documento-del-proyecto**
-
-
-
-En caso de enviar un fichero con la anterior información, este se llamará: **M3_Cabina_20_21.pdf**
-
-
-En la entrega deberá aparecer un video en formato "MP4" llamado: **Video_RioTinto_Cabina_M3.mp4**
+En la entrega deberá aparecer un video en formato "MP4" llamado: **Video_Tinto_Cabina_M4.mp4**
 
 
 En cuando a los subapartados del documento del proyecto, todos se llaman igual que en el documento plantilla del proyecto y sus títulos están presentados con tamaños distintos de fuente (más grandes) para diferenciar bien la estructura del documento.
@@ -649,4 +633,5 @@ En cuando a los subapartados del documento del proyecto, todos se llaman igual q
 ***
 
 ### Conclusiones y trabajo futuro
-Sabemos que la situación sobrevenida ha dificultado en muchos aspectos el desarrollo de la asignatura y nos hemos visto obligados a tomar medidas óptimas. El proyecto nos ha supuesto un verdadero reto al agruparnos aleatoriamente y tener que hacer un proyecto con tantas personas involucradas que al final hemos sabido sobrellevar aunque con esfuerzo por parte de todos los miembros del equipo. Creemos que hemos obtenido quizás un proyecto con un nivel funcional indirectamente proporcional al número de horas empleadas aunque satisfechos con el producto final. Todos estamos de acuerdo en que tal vez un poco de documentación extra a cerca del uso y funcionamiento básico de Django y unas bases simplificadas del uso del lenguaje Python para emplearlas en el desarrollo hubiesen ahorrado muchas labores de documentación externa en la web cuyo esfuerzo podría haberse enfocado en desarrollo de más funcionalidades en la aplicación.
+Sabemos que la situación sobrevenida ha dificultado en muchos aspectos el desarrollo de la asignatura y nos hemos visto obligados a tomar medidas óptimas. El proyecto nos ha supuesto un verdadero reto al agruparnos aleatoriamente y tener que hacer un proyecto con tantas personas involucradas que al final hemos sabido sobrellevar aunque con esfuerzo por parte de todos los miembros del equipo. Creemos que hemos obtenido quizás un proyecto con un nivel funcional directamente proporcional al número de horas empleadas aunque satisfechos con el producto final. Todos estamos de acuerdo en que tal vez un poco de documentación extra a cerca del uso y funcionamiento básico de Django y unas bases simplificadas del uso del lenguaje Python para emplearlas en el desarrollo hubiesen ahorrado muchas labores de documentación externa en la web cuyo esfuerzo podría haberse enfocado en desarrollo de más funcionalidades en la aplicación.
+Con respecto a la integración con otros grupos, consideramos que hemos hecho cuanto ha estado en nuestra mano para poder avanzar en este proyecto y en ningún caso sentimos un atisbo de culpa porque finalmente haya resultado un fracaso. No podemos controlar de antemano con quien colaboramos, así que en todo caso podemos sacar en conclusión que deberíamos prepararnos mejor para el peor escenario posible en el futuro, que es la falta de interés de tus colaboradores en un trabajo en equipo.
