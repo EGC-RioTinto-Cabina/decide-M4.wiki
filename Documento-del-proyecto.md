@@ -188,16 +188,16 @@ Para realizar todos los _commits_ se ha usado la plantilla que viene por defecto
 
 El principal foco de la gestión del código fuente es el respositorio central https://github.com/EGC-RioTinto/decide. En el se centrará todo el código realizado por los miembros de EGC-RioTinto, por lo que es la mayor fuente de conflictos. Para evitar estos conflictos cada grupo dispondrá de una rama en la cuál se subirá el desarrollo individual de los subequipos para su posterior merge a la rama principal. Esta rama principal debe estar lo más actualizada posible para que no se produzcan incongruencias imposibilitando el correcto desarrollo del proyecto.
 
-Nuestro repositorio, https://github.com/EGC-RioTinto-Cabina/decide-1, contendrá todo el código referente al desarrollo de Cabina. En el se creará una rama auxiliar llamada cabina-develop de la cuál dependerán el resto de ramas creadas para cada uno de los incrementos funcionales del sistema. Estos incrementos tienen un correlación con las tareas encomendadas a nuestro subequipo de trabajo, las cuales se traducen en issues.
+Nuestro repositorio, https://github.com/EGC-RioTinto-Cabina/decide-M4, contendrá todo el código referente al desarrollo de Cabina. En el se creará una rama auxiliar llamada cabina-develop de la cuál dependerán el resto de ramas creadas para cada uno de los incrementos funcionales del sistema. Estas ramas tendrán por nombre la issue a la que se asocian los cambios realizados. 
 
 Los commits dentro de nuestro repositorio se realizarán cada vez que se considere que aumenta un incremento funcional y estemos seguros de que no tendrá conflictos con cualquier otra parte del sistema. Si se diera algún tipo de conflicto o la detección de un error, este será notificado y se realizará el subsecuente commit para arreglarlo. Los commits deben de seguir la siguiente estructura para que sean debidamente identificados:
 
-`<type>: <subject> [; <issue>]`
+`<id> <type>: <Issue> [; <issue>]`
 
-* Type: grupo de cambios al que pertenece el commit, entre los que se encuentra [Fix](https://github.com/EGC-RioTinto-Cabina/decide-1/pull/20), [Feature](https://github.com/EGC-RioTinto-Cabina/decide-1/commit/6d4dda26fc8c5a281e3d091ae1122fbde638819d), Doc y [Test](https://github.com/EGC-RioTinto-Cabina/decide-1/pull/17).
-* Subject: descripción breve del commit.
-* Issue: campo opcional en el que se indica el identificador de la incidencia.
-* Body: descripción detallada de los cambios que realizará el commit.
+* id: Identificador de la Issue asociada al cambio
+* type: tipo de issue, como Feature, Test, Documentation, Fix. 
+* Issue: Nombre de la issue asociada al cambio
+* Body: descripción  de los cambios que realizará el commit.
 
 ***
 
