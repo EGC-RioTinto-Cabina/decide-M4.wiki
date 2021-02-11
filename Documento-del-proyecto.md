@@ -39,12 +39,19 @@ Rojas Romero, José Joaquín nivel | 39 | 13 | 160 | 0 |2 | Asistencia | Página
 ***
 
 ### Integración con otros equipos
+
+### Milestone 3:
+
 Equipos con los que se ha integrado: 
 * [RioTinto-PostProcesado](https://github.com/RioTinto-PostProcesado/decide)
 * [EGC-RioTinto-Visualizacion](https://github.com/EGC-RioTinto-Visualizacion/decide) 
 * [RioTinto-Votaciones](https://github.com/RioTinto-Votaciones/decide)
 
 Por problemas con el equipo de RioTinto-Votaciones no hemos podido realizar la integración continua dada la falta de comunicación y el impedimento de la no realización de su trabajo a tiempo.
+
+### Milestone 4:
+
+Dados los diversos problemas que nos causó la integración con otros equipos en el milestone anterior, hemos decidido presentarnos a este milestone como un equipo independiente, teniendo a su vez un miembro menos, ya que éste decidió abandonar el desarrollo del proyecto por motivos personales.
 
 ***
 
@@ -60,7 +67,7 @@ Para facilitar el acceso a estas votaciones se ha desarrollado un cliente de esc
 * Acceder a un panel con todas las votaciones disponibles para el usuario conectado actualmente, el cuál permitirá redirigir al usuario conectado a la votación seleccionada y continuar con el proceso a realizar.
 * Se facilita una página de about en la cuál mostrar toda la información relevante del proyecto así como de sus miembros
 
-se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
+Se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
 
 
 ***
@@ -71,7 +78,7 @@ El proceso a seguir para el correcto desarrollo del proyecto se divide en difere
 * Reuniones: Las reuniones son un aspecto principal a la hora de realizar un proyecto el cuál requiere de la interacción de varios equipos y personas. Podemos distinguir entre reuniones formales e informales. Como reuniones formales entendemos aquellas previstas con antelación que tienen una fecha de inicio y una fecha de fin concertadas. Estas reuniones son principalmente realizadas para la puesta en común de diferentes puntos del proyecto, como se van ha realizar y el seguimiento de este. Estas reuniones se han llevado a cabo en dos partes. La primera es la reunión de los jefes de equipo y personas de interés para dicha reunión y la posterior comunicación con el resto del equipo por parte de dicho jefe de equipo. También se realizan internamente entre los equipos para el seguimiento, reparto de tarea y correcciones a realizar. El segundo tipo, las reuniones informales, son aquellas que pueden surgir en cualquier momento y son realizadas por diferentes medios de comunicación, principalmente utilizando la herramienta WhatsApp. Las reuniones formales hacen uso de Discord, así como alguna de las reuniones informales.
 
 
-* Issues: Las Issues son cualquier tarea, incremento o arreglo a implementar en el proyecto. Está issue es asignada a un miembro del equipo el cuál debe encargarse de realizarla. Una issue puede tener diferentes estados, entre los cuales encontramos los tres principales (TODO, In progress y Done). Para administrar el seguimiento de estas issues se ha utilizado la herramienta Zenhub, de la cuál disponen todos los miembros del equipo.
+* Issues: Las Issues son cualquier tarea, incremento o arreglo a implementar en el proyecto. Está issue es asignada a un miembro del equipo el cuál debe encargarse de realizarla. Una issue puede tener diferentes estados, entre los cuales encontramos los tres principales (TODO, In progress, Review y Done). Para administrar el seguimiento de estas issues se ha utilizado la herramienta Zenhub, de la cuál disponen todos los miembros del equipo.
 
 
 * Branchs: Para cada incremento funcional se utiliza una rama independiente, la cuál estará lo más actualizada posible con el resto de funcionalidades implementadas. Estas ramas son creadas en GitHub por la persona encargada de la tarea.
@@ -95,8 +102,9 @@ El proceso a seguir para el correcto desarrollo del proyecto se divide en difere
 El equipo de desarrollo ha utilizado diferentes entornos de desarrollo. Estos entornos han sido elegidos individualmente ya sea por preferencias o facilidad de implementación con el proyecto. Se detallan a continuación:
 * Utilización de una maquina virtual en VirtualBox 6 con Ubuntu 20.04 LTS Server, utilizando Visual Studio Code para el desarrollo.
 * Instalación en el equipo de Ubuntu 20.04 LTS Desktop con Python 3.8.5  y Visual Studio Code.
-* Instalación de Ubuntu 20.04 LTS Desktop con Python 3.8.5 y Eclipse DE.
+* Instalación de Ubuntu 20.04 LTS Desktop con Python 3.8.5 y Eclipse IDE.
 * Instalación de Ubuntu 20.04 LTS Desktop con Python 3.8.5 y PyCharm EDU 2020.3.
+* Utilización de Linux Mint 19 con Python 3.8.5 y Eclipse IDE.
 
 
 La instalación del proyecto requiere de ciertas dependencias para el correcto funcionamiento del mismo. Estas dependencias se instalan siguiendo la guía propuesta en la asignatura y son las siguientes:
@@ -119,7 +127,7 @@ La instalación de nuestro sistema puede ser totalmente personalizable como se p
 
 
 * Primero debemos de crear un entorno de desarrollo utilizando la consola y el comando `python3 -m env nombreDelEntorno`.
-* A continuación debemos de clonar el proyecto principal de nuestro repositorio introduciendo `git clone https://github.com/EGC-RioTinto-Cabina/decide-1`
+* A continuación debemos de clonar el proyecto principal de nuestro repositorio introduciendo `git clone https://github.com/EGC-RioTinto-Cabina/decide-M4.git`
 * Una vez hecho esto pasaremos a activar el entorno con `source/nombreDelEntorno/activate` y accedemos al directorio decide dentro de este con `cd decide`.
 * Pasaremos a instalar las dependencias utilizando el comando `pip install wheel` seguido de `pip install -r requirements.txt`.
 * Una vez instaladas nuestras dependencias debemos de acceder a nuestra base de datos con el comando `sudo su - postgres`.
@@ -138,7 +146,7 @@ Si queremos desarrollar el cliente de escritorio primero debemos de tener cualqu
 
 En el siguiente enlace puede observar con detalle nuestro DashBoard de ZenHub con todas las incidencias del grupo:
 
-* https://github.com/EGC-RioTinto/decide#workspaces/egc-riotinto-5fe3b53cc011e80011f51d2c/board?repos=319744321
+* https://github.com/EGC-RioTinto-Cabina/decide-M4#workspaces/issues-decide-m4-60193ea520dac4001c5aeb71/board?repos=335272526
 
 Las incidencias internas se han tratado mediante reuniones con miembros de la pareja o del grupo en general en un canal privado de Discord hasta conseguir solucinarlas y finalmente poder tener funcionando la parte del código en cuestión. Así, cada vez que un desarrollador obtenía la solución a un problema, se probaba en local, luego se comunicaba que iba a ser _mergeada_ a la rama _develop_ y finalmente se creaba el _commit_ con la solución.
 
