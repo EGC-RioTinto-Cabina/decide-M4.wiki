@@ -21,6 +21,6 @@
 * [Repositorio de código Milestone M4](https://github.com/EGC-RioTinto-Cabina/decide-M4.git)
 * [Documento del proyecto M4](https://github.com/EGC-RioTinto-Cabina/decide-M4/wiki/Documento-del-proyecto)
 * [Diario del equipo](https://github.com/EGC-RioTinto-Cabina/decide-M4/wiki/Diario-del-equipo)
-* Aplicación desplegada en Heroku
+* [Aplicación desplegada en Heroku](https://riotinto-m4.herokuapp.com/booth/)
 * [Repositorio de código Milestone M3](https://github.com/EGC-RioTinto-Cabina/decide-1.git)
 * [Wiki de Milestone M3](https://github.com/EGC-RioTinto-Cabina/decide-1/wiki)
