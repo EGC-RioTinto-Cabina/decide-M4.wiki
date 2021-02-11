@@ -416,11 +416,11 @@ Con GitHub nos basamos en un procedimiento bastante extendido en el desarrollo d
 ![GitFlow schedule](https://buddy.works/blog/images/gitflow.png)
 
 
-Tomamos como como proyecto final y más importante el que se encuentra en la rama “Master” y solo una persona autorizada y elegida por el grupo de desarrollo realizará los cambios oportunos en dicha rama para evitar estropear un proyecto en la última fase, la cual implica la siguiente rama en la escala de importancia.
+Tomamos como como proyecto final y más importante el que se encuentra en la rama “Master” y solo se realizarán los cambios oportunos en dicha rama siguiendo las tres condiciones descritas en la sección Gestión del código fuente.
  
 La rama “cabina-develop” es la rama donde todos los desarrolladores irán añadiendo sus funcionalidades según se vayan finalizando, garantizando así su correcto funcionamiento antes de mandar el conjunto actualizado de la rama “develop” y de este hacer un “merge” a la rama “Master”
  
-De este modo cada desarrollador tendría a su vez una rama propia con el nombre más identificativo y simplificado posible que haga referencia a la tarea que esté desempeñando (resto de ramas de la imagen). Cada vez que alguien realiza un cambio se notifica al resto del grupo para que estos hagan “pull” del nuevo contenido a sus respectivas ramas y así tener siempre el contenido de todos en local antes de unirlo cuando todo funcione correctamente.
+De este modo cada desarrollador tendría a su vez una rama propia con el nombre más identificativo y simplificado posible que haga referencia a la tarea que esté desempeñando (resto de ramas de la imagen). Cada vez que alguien realiza un cambio se notifica al resto del grupo para que estos hagan “pull” del nuevo contenido a sus respectivas ramas si lo necesitan y así tener siempre el contenido de todos en local antes de unirlo cuando todo funcione correctamente.
 
 
 ***
@@ -436,62 +436,49 @@ En primer lugar comentar que Git está basado en linux por lo que sería un poco
 
 ### **Para gestionar la integración contínua:**
  
-[GitHub Desktop](https://desktop.github.com/): entorno de escritorio de GitHub empleado para resolver uniones de funcionalidades que dan lugar a más conflictos por tratarse de grandes cambios en el proyecto.
+* Travis-CI: La integración con Travis se ha realizado mediante la modificación del archivo Travis.yml del proyecto para que, dada la implementación de pruebas de interfaz, no haya problemas. Estas modificaciones consisten en la instalación de chrome en la máquina de Travis:
 
-[GitBash](https://git-scm.com/downloads): empleado en aquellos sistemas con SO Windows 10 para poder ejecutar comandos git en una terminal similar a la que encontramos en un SO Linux.
+```
+addons:
+  postgresql: "9.4"
+  chrome: stable
 
-Git Stagging: Plugin de Eclipse empleado para hacer sentencias “push”, “pull” y “merge” entre otras muchas sin tener que usar las consolas por la terminal, directamente desdes el IDE.
+install:
+  - sudo apt-get install chromium-browser
+  - wget -N https://chromedriver.storage.googleapis.com/87.0.4280.88/chromedriver_linux64.zip
+  - unzip chromedriver_linux64.zip 
+  - rm chromedriver_linux64.zip
+  - sudo mv -f chromedriver /usr/bin
+  - sudo chmod +x /usr/bin/chromedriver
+```
+El seguimiento de las pruebas únicamente incluidas en el módulo de booth para ahorrar tiempo:
+```
+script:
+  - cd decide
+  - coverage run --branch --source=. ./manage.py test booth/ --keepdb --with-xunit
+```
+Y el aviso por correo a un encargado si el análisis resulta fallido:
+```
+notifications:
+  email:
+    recipients:
+      - davcacrom@alum.us.es
+    on_succes: never
+    on_failure: always
+```
 
-Terminal Linux: Los desarrolladores que trabajan en Linux como SO emplean la terminal por defecto o con algunos plugins para cambiar la apariencia de la misma.
-
-***
-
-### **IDES de desarrollo:**
-
-[Eclipse IDE](https://www.eclipse.org/): Entorno de desarrollo integrado usado por la mayoría de desarrolladores estudiantes y por tanto uno de los más conocidos por nosotros.
-
-[Visual Studio Code](https://code.visualstudio.com/): Entorno de desarrollo integrado usado por la mayoría de los desarrolladores con el que se puede codificar en cualquier lenguaje.
-
-[PyCharm](https://www.jetbrains.com/pycharm/): lenguaje basado en Python con el que se ha desarrollado un cliente de escritorio usando el IDE GTK +3.
-
-[GTK +3](https://www.gtk.org/): Entorno de desarrollo integrado empleado para construir el cliente de escritorio en Windows.
-
-***
-
-### **Soporte:**
-
-[Oracle VirtualBox](https://www.virtualbox.org/): sistema de virtualización que permite a los usuarios de Windows poder usar parte del hardware para generar un entorno Linux dentro de este, y así poder trabajar todos en el mismo SO.
-
-
+* Codacy: El uso de Codacy se hace a nivel básico para la cobertura de los "smells" y buenas prácticas y no se han hecho modificaciones en su funcionamiento. 
 ***
 
 ## **Indicadores de calidad:**
 
 ### Fixes:
 
-Tenemos un área individual para tratar los fallos originados en el código. De esta manera cada vez que algún desarrollador encuentra algdún fallo o comportamiento inadecuado que no consigue solucionar, automáticamente se crea una nueva _issue_ en el bloque del tablero ZenHub llamado "_Fixes_" para que el resto del grupo podamos ayudar y estar actualizados en todo momento.
+Tenemos una etiqueta concreta en zenhub para tratar los fallos originados en el código. De esta manera cada vez que algún desarrollador encuentra algún fallo o comportamiento inadecuado que no consigue solucionar, crea una nueva _issue_ en el tablero ZenHub y la etiqueta como **Bug** para que el resto del grupo pueda ayudar y estar actualizados en todo momento.
 
+### Codacy:
 
-### Travis-CI: 
-
-Travis-CI nos permitirá realizar todas aquellas pruebas de nuestro sistema facilitando la integración continua y ahorrándonos tiempo. Este proceso se ejecutará cada vez que se realice un Push a cualquiera de las ramas, pudiendo ver el estado de las pruebas una vez finalizadas.
-
-### Todo a la última versión:
-
-Actualmente disponemos de todo el software implementado en el proyecto actualizado a la última versión, tal y como se muestra en el desarrollo práctico de la asignatura con lo que disponemos de una amplia compatibilidad a la hora de introducir las funcionalidades más novedosas que se puedan implementar. 
-
-
-
-
-
-
-
-
-
-
-
-
-
+Consideramos que el proyecto es aceptable si cuenta con un coverage superior al 70% y un nivel de código de C o más.
 ***
 
 ### Gestión de liberaciones, despliegue y entregas 
