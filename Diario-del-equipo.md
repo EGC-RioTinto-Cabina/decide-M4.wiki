@@ -10,7 +10,6 @@
 * España González, Elena
 * González Martín, Alejandro
 * Portillo Soler, Laura
-* Rojas Romero, José Joaquín
 
 # Resumen de total de reuniones empleadas en el equipo
 * Total de reuniones: 7
