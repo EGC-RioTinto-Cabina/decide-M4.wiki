@@ -535,17 +535,31 @@ _Probamos docker:_
 
 **docker run hello-world**
 
-Una vez comprobado que todo esta instalado nos dirigimos al directorio "/decide-1/docker" y hacemos un build desde el Dockerfile:
-**docker build -t decidee .**
+Una vez comprobado que todo esta instalado, habrá que hacer unos cambios determinados en ciertas partes del proyecto previos al despliegue, en concreto:
+* En el archivo docker-compose:
+```
+image: postgres:10.15-alpine
+environment:
+   - POSTGRES_PASSWORD=postgres
+```
+* En el archivo DockerFile:
+```
+from python:3.7-alpine
+git clone turepositorio
+```
+* En el archivo requirements.txt:
+```
+psycopg2-binary==2.8.4
+```
+* En el archivo socker-settings.py:
+```
+'PASSWORD':'postgres',
+```
+Una vez hecho esto y encontrándonos en la careta de docker del proyecto basta con hacer docker-compose up -d para desplegar. Comentar que es posible que haya conflicto con imágenes anteriores, con lo que puede borrar todas las imágenes que posee con el comando:
 
-Comprobamos las imagenes:
-
-**docker images**
-
-Lanzamos la aplicacion en el puerto 5000:80
-
-**docker run -p 5000:80 decidee**
-
+```
+docker rmi $(docker images -a -q)
+```
 
 ***
 
