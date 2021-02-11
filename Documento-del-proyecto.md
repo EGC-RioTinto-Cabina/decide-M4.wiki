@@ -133,50 +133,7 @@ Y para poder usarse en los templates se recurre a estas líneas:
 	<link href="//fonts.googleapis.com/css?family=Lobster&subset=latin,latin-ext" rel="stylesheet" type="text/css">
 ```
 
-La clase BoothView de views.py se ha actualizado para poder recibir los datos de votaciones adecuadamente
-```
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        vid = kwargs.get('voting_id', 0)
-        user_id = getUsuario(self)
-        listaCenso = listaCensadaIds(user_id)
-        if vid in listaCenso:
-            context['voted'] = checkUsuarioVoto(vid, user_id)
-            v = Vote.objects.create(voting_id=int(vid), voter_id=int(user_id))
-            try:
-                r = mods.get('voting', params={'id': vid})
 
-                # Casting numbers to string to manage in javascript with BigInt
-                # and avoid problems with js and big number conversion
-                for k, v in r[0]['pub_key'].items():
-                    r[0]['pub_key'][k] = str(v)
-
-                    # context['voting'] = json.dumps(r[0])
-                    context['voting'] = r[0]
-            
-            except:
-                raise Http404
-
-            context['KEYBITS'] = settings.KEYBITS
-            if(context['voting']['start_date']):
-                context['voting']['start_date'] = self.format_fecha(context['voting']['start_date'])
-            if(context['voting']['end_date']):
-                context['voting']['end_date'] = self.format_fecha(context['voting']['end_date'])
-
-        return context
-```
-
-Por otra parte para poder comprobar si un usuario ha votado en una votacíon concreta hemos añadido el siguiente código
-
-```
-def checkUsuarioVoto(votacionesId, user_id):
-    a = False
-    numVoto = Vote.objects.filter(voting_id=votacionesId, voter_id=user_id).count()
-    if numVoto != 0:
-        a = True
-    return a    
-
-```
 Como vemos recurrimos al servicio online de bootstrap en lugar de a una copia local con el peligro de que si la página de bootstrap cae este servicio dejará de estar disponible. Inicialmente se pensó en dejar los archivos de bootstrap en el propio código pero codacy lo marcaba como un fallo fatal y por ello no se ha realizado finalmente.
 
 ### Sistema guiado
@@ -311,8 +268,94 @@ def peticionCensoAdmin(request):
 			context['listaVacia'] = True
 		return render(request, "booth/peticionCensoAdmin.html", context)
 ```
+#Vista de cabina
 
+La clase BoothView de views.py se ha actualizado para poder recibir los datos de votaciones adecuadamente
+```
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        vid = kwargs.get('voting_id', 0)
+        user_id = getUsuario(self)
+        listaCenso = listaCensadaIds(user_id)
+        if vid in listaCenso:
+            context['voted'] = checkUsuarioVoto(vid, user_id)
+            v = Vote.objects.create(voting_id=int(vid), voter_id=int(user_id))
+            try:
+                r = mods.get('voting', params={'id': vid})
 
+                # Casting numbers to string to manage in javascript with BigInt
+                # and avoid problems with js and big number conversion
+                for k, v in r[0]['pub_key'].items():
+                    r[0]['pub_key'][k] = str(v)
+
+                    # context['voting'] = json.dumps(r[0])
+                    context['voting'] = r[0]
+            
+            except:
+                raise Http404
+
+            context['KEYBITS'] = settings.KEYBITS
+            if(context['voting']['start_date']):
+                context['voting']['start_date'] = self.format_fecha(context['voting']['start_date'])
+            if(context['voting']['end_date']):
+                context['voting']['end_date'] = self.format_fecha(context['voting']['end_date'])
+
+        return context
+```
+
+Por otra parte para poder comprobar si un usuario ha votado en una votacíon concreta hemos añadido el siguiente código
+
+```
+def checkUsuarioVoto(votacionesId, user_id):
+    a = False
+    numVoto = Vote.objects.filter(voting_id=votacionesId, voter_id=user_id).count()
+    if numVoto != 0:
+        a = True
+    return a    
+
+```
+# Voting view
+
+Para poder especificar el tipo de votación como si/no o múltiple se ha añadido la variable type al subsistema de votaciones
+```
+class VotingView(generics.ListCreateAPIView):
+    queryset = Voting.objects.all()
+    serializer_class = VotingSerializer
+    filter_backends = (django_filters.rest_framework.DjangoFilterBackend,)
+    filter_fields = ('id', )
+
+    def get(self, request, *args, **kwargs):
+        version = request.version
+        if version not in settings.ALLOWED_VERSIONS:
+            version = settings.DEFAULT_VERSION
+        if version == 'v2':
+            self.serializer_class = SimpleVotingSerializer
+
+        return super().get(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        self.permission_classes = (UserIsStaff,)
+        self.check_permissions(request)
+        for data in ['name', 'desc', 'type', 'question', 'question_opt']:
+            if not data in request.data:
+                return Response({}, status=status.HTTP_400_BAD_REQUEST)
+
+        question = Question(desc=request.data.get('question'))
+        question.save()
+        for idx, q_opt in enumerate(request.data.get('question_opt')):
+            opt = QuestionOption(question=question, option=q_opt, number=idx)
+            opt.save()
+        voting = Voting(name=request.data.get('name'), desc=request.data.get('desc'), type=request.data.get('type'),
+                question=question)
+        voting.save()
+
+        auth, _ = Auth.objects.get_or_create(url=settings.BASEURL,
+                                          defaults={'me': True, 'name': 'test auth'})
+        auth.save()
+        voting.auths.add(auth)
+        return Response({}, status=status.HTTP_201_CREATED)
+```
+ 
 ***
 ### Visión global del proceso de desarrollo 
 El proceso a seguir para el correcto desarrollo del proyecto se divide en diferentes aspectos que serán enunciados a continuación.
