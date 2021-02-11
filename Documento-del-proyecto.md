@@ -304,21 +304,7 @@ El equipo de desarrollo ha utilizado diferentes entornos de desarrollo. Estos en
 
 Todas estas instalaciones se han realizado descargando sus paquetes de la página correspondiente y en ningún caso se ha hecho uso de la ventana de comandos, al contrario que en otros componentes.
 
-La instalación del proyecto requiere de ciertas dependencias para el correcto funcionamiento del mismo. Comenzamos con la clonación del proyecto en nuestro equipo con un simple:
-```
-git clone linkproyecto
-```
-Ahora accedemos al proyecto y tenemos que crear el entorno virtual que usaremos con:
-```
-python3 -m venv nombredelentorno
-```
-Accedemos a ese entorno con:
-```
-source nombredelentorno/bin/activate   
-```
-Y con el entorno funcionando podemos instalar los requisitos necesarios para el proyecto (incluidos en el requirements.txt del proyecto)
-Estas dependencias se instalan siguiendo la guía propuesta en la asignatura y son las siguientes :
-
+El proyecto también requiere de una serie de dependencias que se encuentras descritas en el archivo requirements.txt. Estas dependencias son, concretamente, las siguientes:
 
 * Django 2.0
 * Pycryptoddome 3.6.6
@@ -326,27 +312,27 @@ Estas dependencias se instalan siguiendo la guía propuesta en la asignatura y s
 * Django Cors Headers 2.1.0
 * Requests 2.18.4
 * Django Filter 1.1.0
-* Pyscopg2 Binary en la versión 2.7.4
+* Pyscopg2 Binary en la versión 2.8.4
 * Django REST Swagger en la versión 2.2.0
 * Coverage en la versión 4.5.2
 * Django Nose 1.4.6
 * Jsonnet en la versión 0.12.1
-* Heroku
+* django_heroku
+* gunicorn
 
-La instalación de nuestro sistema puede ser totalmente personalizable como se puede ver en los distintos entornos de desarrollo descritos anteriormente. Todos siguen los siguientes pasos que vamos a mostrar a continuación:
+La instalación de nuestro sistema puede ser ligeramente personalizable como se puede ver en los distintos entornos de desarrollo descritos anteriormente. Todos siguen los siguientes pasos que vamos a mostrar a continuación:
 
-
-* Primero debemos de crear un entorno de desarrollo utilizando la consola y el comando `python3 -m env nombreDelEntorno`.
-* A continuación debemos de clonar el proyecto principal de nuestro repositorio introduciendo `git clone https://github.com/EGC-RioTinto-Cabina/decide-M4.git`
-* Una vez hecho esto pasaremos a activar el entorno con `source/nombreDelEntorno/activate` y accedemos al directorio decide dentro de este con `cd decide`.
-* Pasaremos a instalar las dependencias utilizando el comando `pip install wheel` seguido de `pip install -r requirements.txt`.
+* Primero debemos de clonar el proyecto principal de nuestro repositorio introduciendo `git clone https://github.com/EGC-RioTinto-Cabina/decide-M4.git`
+* A continuación debemos de crear un entorno de desarrollo utilizando la consola y el comando `python3 -m env nombreDelEntorno`.
+* Una vez hecho esto pasaremos a activar el entorno con `source nombreDelEntorno/bin/activate` y accedemos al directorio decide dentro de este con `cd decide`.
+* Pasaremos a instalar las dependencias utilizando el comando `pip install -r requirements.txt`.
 * Una vez instaladas nuestras dependencias debemos de acceder a nuestra base de datos con el comando `sudo su - postgres`.
 * Debemos de crear el usuario asignado a la base de datos, por lo que debemos introducir `psql -c "create user decide with password 'decide'"`, y la base de datos con `psql -c "create database decide owner decide"`.
 * Una vez hecho esto debemos de salir de postgres con `exit` y acceder a decide dentro del directorio actual con `cd decide`
 * Al estar dentro realizaremos una copia de local_settings.example.py con `cp local_settings.example.py local_settings.py` y modificaremos aquellas direcciones ips con la nuestra, es decir, localhost:8000 para el desarrollo en local.
-* Una vez hecho estos cambios pasaremos a migrar la base de datos con `./manage.py migrate`
+* Una vez hecho estos cambios pasaremos a migrar la base de datos con `./manage.py makemigrations` seguido de `./manage.py migrate`
 * Necesitaremos un super usuario para acceder al sistema, por lo que para crearlo utilizaremos `./manage.py createsuperuser` y rellenaremos por consola todos los datos que se nos piden.
-* Para finalizar, solo nos queda la ejecución de nuestra aplicación. Esta se ejecuta con el comando `./manage.py runserver`, la cual podrá accederse desde http://localhost:8000
+* Para finalizar, solo nos queda la ejecución de nuestra aplicación. Esta se ejecuta con el comando `./manage.py runserver`, la cual podrá accederse desde http://localhost:8000 (siempre que se hayan cambiado los archivos pertinentes de Localsettings.py).
 
 Si queremos desarrollar el cliente de escritorio primero debemos de tener cualquier versión de PyCharm 2020.3. Una vez abierta debemos de dirigirnos al directorio de nuestro proyecto. Este se encuentra en decide/decide/booth/desktopClient. Al abrirlo nos pedirá instalar ciertas dependencias como pueden ser Django o Psyopg2. Aceptaremos la instalación de estas y podremos empezar a ejecutarlo.
 ***
