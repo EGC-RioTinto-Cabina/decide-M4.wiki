@@ -2,6 +2,7 @@
 
 ## Resumen ejecutivo
 
+### Para el M3: 
 
 Alejandro y David: Se han encargado de modificar el css en general de la página, además de implementar un sistema guiado para votar. También han implementado un registro y login propios y la posibilidad de hacer peticiones de usuarios para ser censados.
 
@@ -9,6 +10,17 @@ Elena y Laura: Lectura de json, parseo de fecha y hora de votaciones, implementa
 
 Álvaro y José Joaquín: Creación de cliente de escritorio en PyCharm utilizando GTK+ 3, colaboración con el desarrollo de la multirespuesta, creación de una ventana "About" del grupo y Documentación.
 
+### Para el M4:
+
+David: Se ha encargado de actualizar el nuevo repositorio de GitHub con el contenido desarrollado en el Milestone 3, de la integración de Travis en el proyecto y el despliegue de éste en Docker.
+
+Alejandro: Se ha encargado de actualizar el nuevo repositorio de GitHub con el contenido desarrollado en el Milestone 3, y del desarrollo de la cabina de votación de multirespuesta. 
+
+Álvaro: Se ha encargado de mejorar la funcionalidad de la cabina de votación desarrollada en un cliente de escritorio.
+
+Laura y Elena: Se han encargado de actualizar los modelos de votación para su buen uso desde cabina, desarrollar la cabina de votación para votaciones de tipo si/no, y despliegue en Heroku.
+
+Todos: Llegamos al acuerdo de hacer un buen desarrollo de la documentación del proyecto entre todos.
 ***
 
 ### Indicadores del proyecto
