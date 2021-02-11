@@ -75,10 +75,68 @@ Para facilitar el acceso a estas votaciones se ha desarrollado un cliente de esc
 * La posibilidad de realizar una petición para participar en una votación, la cuál se mostrará al usuario administrador en un listado para su aprobación y posterior tratamiento.
 * Acceder a un panel con todas las votaciones disponibles para el usuario conectado actualmente, el cuál permitirá redirigir al usuario conectado a la votación seleccionada y continuar con el proceso de votación.
 * Se facilita una página de about en la cuál mostrar toda la información relevante del proyecto así como de sus miembros.
+* El propio cliente de escritorio.
+
+### Actualización del CSS
+Gracias al servicio ofrecido por la biblioteca de Bootstrap se ha podido mejorar la calidad del CSS de la página para que resulte más atractiva para el usuario. En concreto, este incremento ha afectado al archivo style.css y a los templates:
+```.wrapper {
+    display: flex;
+    align-items: center;
+    flex-direction: column; 
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+    padding: 20px;
+  }
+
+  #contenido {
+    -webkit-border-radius: 10px 10px 10px 10px;
+    border-radius: 10px 10px 10px 10px;
+    background: #fff;
+    padding: 20px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    padding: 30px;
+    -webkit-box-shadow: 0 30px 60px 0 rgba(0,0,0,0.3);
+    box-shadow: 0 30px 60px 0 rgba(0,0,0,0.3);
+    text-align: center;
+  }
+
+  .fadeInDown {
+    -webkit-animation-name: fadeInDown;
+    animation-name: fadeInDown;
+    -webkit-animation-duration: 1s;
+    animation-duration: 1s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+  }
+  
+  @-webkit-keyframes fadeInDown {
+    0% {
+      opacity: 0;
+      -webkit-transform: translate3d(0, -100%, 0);
+      transform: translate3d(0, -100%, 0);
+    }
+    100% {
+      opacity: 1;
+      -webkit-transform: none;
+      transform: none;
+    }
+  }
+```
+Y para poder usarse en los templates se recurre a estas líneas:
+```
+        <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
+	<link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css">
+	<link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link href="//fonts.googleapis.com/css?family=Lobster&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+```
+
+Como vemos recurrimos al servicio online de bootstrap en lugar de a una copia local con el peligro de que si la página de bootstrap cae este servicio dejará de estar disponible. Inicialmente se pensó en dejar los archivos de bootstrap en el propio código pero 
+
 
 ***
-
-
 ### Visión global del proceso de desarrollo 
 El proceso a seguir para el correcto desarrollo del proyecto se divide en diferentes aspectos que serán enunciados a continuación.
 * Reuniones: Las reuniones son un aspecto principal a la hora de realizar un proyecto el cuál requiere de la interacción de varios equipos y personas. Podemos distinguir entre reuniones formales e informales. Como reuniones formales entendemos aquellas previstas con antelación que tienen una fecha de inicio y una fecha de fin concertadas. Estas reuniones son principalmente realizadas para la puesta en común de diferentes puntos del proyecto, como se van ha realizar y el seguimiento de este. Estas reuniones se han llevado a cabo en dos partes. La primera es la reunión de los jefes de equipo y personas de interés para dicha reunión y la posterior comunicación con el resto del equipo por parte de dicho jefe de equipo. También se realizan internamente entre los equipos para el seguimiento, reparto de tarea y correcciones a realizar. El segundo tipo, las reuniones informales, son aquellas que pueden surgir en cualquier momento y son realizadas por diferentes medios de comunicación, principalmente utilizando la herramienta WhatsApp. Las reuniones formales hacen uso de Discord, así como alguna de las reuniones informales.
