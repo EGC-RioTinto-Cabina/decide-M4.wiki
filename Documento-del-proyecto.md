@@ -37,10 +37,10 @@ Miembro del equipo | Horas| Commits | LoC | Test | Issues | Nivel de Implicació
 Alférez Richarte, Álvaro Jesús| 50| 6 | 350 | 0 | 7 | Intermedio | Desarrollo del entorno de escritorio el cuál incluye log in, comprobaciones de acceso y la muestra de las preguntas
 Cáceres Romero, David |75 |22 |380 |6 |18  |  Asistencia | **M3:** Implementados los HTML de las vistas de registro, welcome, Log-In, petición de censo para usuarios y cancelación de peticiones para administradores, además de la creación de los documentos CSS correspondientes a dichas vistas. **M4:** Integración con Travis y Codacy y despliegue en Docker.
 España González, Elena |80 |19 |260 |5  |8  | Organización | Parseo de json de preguntas, implementación de votación de tipo si/no y multirespuestas en la página de cabina. Página de confirmación de la votación y planteada la traducción de la página.
-González Martín, Alejandro |60 |13 |280 |6 |14  | Asistencia | Implementados los HTML de las vistas de registro, welcome, Log-In, petición de censo para usuarios y cancelación de peticiones para administradores, además de la creación de los documentos CSS correspondientes a dichas vistas.
+González Martín, Alejandro |65 |15 |290 |6 |16  | Asistencia | **M3:** Implementados los HTML de las vistas de registro, welcome, Log-In, petición de censo para usuarios y cancelación de peticiones para administradores, además de la creación de los documentos CSS correspondientes a dichas vistas. **M4:** Implementación de cabina para votación multirrespuesta.
 Portillo Soler, Laura nivel |60 |20 |250 |5 |12  | Organización |**M3:** Parseo de json de preguntas, implementación de votación de tipo si/no y multirespuestas en la página de cabina. Página de confirmación de la votación y planteada la traducción de la página. **M4:** Implementación de cabina para votación si/no, cambios en modelos de votación y despliegue en Heroku.
 Rojas Romero, José Joaquín nivel | 12 | 4 | 60 | 0 |2 | Asistencia | Página "About" con información a cerca del proyecto y documentación.
-**TOTAL** | 329 | 83 | 1.590| 22 | 50
+**TOTAL** | 342 | 86 | 1.590 | 22 | 63
 
 ***
 
