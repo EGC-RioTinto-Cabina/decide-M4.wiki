@@ -562,7 +562,56 @@ docker rmi $(docker images -a -q)
 ```
 
 ***
+## Proceso definido para el despliegue en Heroku:
+El despliegue en heroku se realizó tal y como se explicó en clase. Comenzamos creando una cuenta en la página de [Heroku](https://www.heroku.com/) para tenerla lista e instalamos con:
 
+```
+curl https://cli-assets.heroku.com/install.sh | sh
+```
+Podemos hacer login desde la página con:
+```
+heroku login
+```
+Y a continuación creamos una app en heroku:
+```
+heroku create "app name"
+```
+La vinculamos con nuestro repositorio actual:
+```
+heroku git:remote -a "app name"
+```
+Es posible que se de el conflicto con algunos archivos del proyecto, por lo que habría que hacer algunos cambios en los mismos. Estos son:
+* En el archivo settings.py:
+```
+BASEURL = 'URL de la aplicacion'
+
+APIS = {}
+
+import django_heroku
+django_heroku.settings(locals())
+```
+* En el requirements.txt:
+```
+django_heroku
+gunicorn
+```
+* Aunque no es estrictamente necesario ya que heroku usará una versión de python por defecto, también puedes señalar la que quieres que use específicamente creando un archivo runtime.txt en la carpeta raíz del proyecto con el contenido:
+```
+python-numerodelaversion
+``` 
+
+Y, debido a las especificaciones de heroku, debemos crear un archivo Procfile en la carpeta raíz del proyecto en el que escribiremos:
+```
+release: sh -c 'cd decide && python manage.py migrate'
+web: sh -c 'cd decide && gunicorn decide.wsgi --log-file -'
+```
+Como vemos son instrucciones para la base de datos y el propio despliegue. 
+
+Por último podemos desplegar directamente en heroku desde la terminal con:
+```
+git push heroku master
+```
+***
 ## Proceso definido para las entregas:
 
 Para esta entrega pretendemos tener todo el código en la rama "master" de nuestro proyecto en GitHub y toda la documentación del mismo en el apartado Wiki del repositorio de Cabina. En cuando al proceso de entrega pretendemos tenerlo todo actualizado y realizar el envío tal y como se pide en la entrega del M3.
