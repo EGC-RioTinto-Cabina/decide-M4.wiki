@@ -360,7 +360,80 @@ class VotingView(generics.ListCreateAPIView):
         voting.auths.add(auth)
         return Response({}, status=status.HTTP_201_CREATED)
 ```
- 
+# Clientes de Escritorio
+El cliente de escritorio se ha desarrollado en GTK+ 3 con la ayuda de Glade para facilitar la interfaz gráfica. Podemos ver como al inicialo se ejecuta main.ui desarrollado en Glade para el formulario de log in.
+'''
+    def __init__(self):
+        django.contrib.auth.hashers.settings.configure()
+
+        self.builder = Gtk.Builder()
+        self.builder.add_from_file('main.ui')
+        self.builder.connect_signals(self)
+
+        window = self.builder.get_object('window')
+        window.show_all()
+        window.fullscreen()
+'''
+Main.ui utiliza un sistema de etiquetas xml para poder ser llamado correctamente desde Gtk.Builder. A continuación se muestra la estructura básica que contiene junto a la primera entrada que correspende al username.
+'''
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated with glade 3.18.3 -->
+<interface>
+  <requires lib="gtk+" version="3.0"/>
+  <object class="GtkWindow" id="window">
+    <property name="visible">True</property>
+    <property name="can_focus">False</property>
+    <property name="title" translatable="yes">window</property>
+    <property name="default_width">500</property>
+    <property name="default_height">400</property>
+    <signal name="destroy" handler="on_window_destroy" swapped="no"/>
+    <child>
+      <object class="GtkBox" id="box1">
+        <property name="visible">True</property>
+        <property name="can_focus">False</property>
+        <property name="orientation">vertical</property>
+        <child>
+          <object class="GtkLabel" id="usernameLabel">
+            <property name="label">Username</property>
+            <property name="max-width-chars">-1</property>
+            <property name="visible">True</property>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+            <property name="position">0</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkEntry" id="username">
+            <property name="visible">True</property>
+            <property name="can_focus">True</property>
+          </object>
+          <packing>
+            <property name="expand">False</property>
+            <property name="fill">True</property>
+            <property name="position">1</property>
+          </packing>
+        </child>
+'''
+El cliente utiliza llamadas a la API como metodo de comunicación con esta, desde la solicitud de un token en el metodo login hasta el envio y cierre de la respuesta a la voting.
+'''
+    def login(self, username, password):
+        url = 'http://127.0.0.1:8000/gateway/authentication/login/'
+        payload = {'username': username, 'password': password}
+
+        r = requests.post(url, data=payload)
+
+        if r.status_code == 200:
+            return r.json()["token"]
+        else:
+            return None
+'''
+En cuanto al funcionamiento, el cliente de escritorio esta pensado para ser utilizado desde una cabina de votación, por lo que por defecto ocupa toda la pantalla. La primera pantalla nos muestra el formulario de log in en el cual introducir nuestros datos y el identificador de la votación.
+
+Una vez accedida a la votación, se nos abrirá una pantalla para poder responder a las preguntas encuestadas. Al realizar click en el botón de enviar, este se modificará con un mensaje en cual al pulsar de nuevo nos cerrará la pantalla y podremos acceder a otra votación.
+
+
 ***
 ### Visión global del proceso de desarrollo 
 El proceso a seguir para el correcto desarrollo del proyecto se divide en diferentes aspectos que serán enunciados a continuación.
