@@ -302,8 +302,22 @@ El equipo de desarrollo ha utilizado diferentes entornos de desarrollo. Estos en
 * Instalación de Ubuntu 20.04 LTS Desktop con Python 3.8.5 y PyCharm EDU 2020.3.
 * Utilización de Linux Mint 19 con Python 3.8.5 y Eclipse IDE.
 
+Todas estas instalaciones se han realizado descargando sus paquetes de la página correspondiente y en ningún caso se ha hecho uso de la ventana de comandos, al contrario que en otros componentes.
 
-La instalación del proyecto requiere de ciertas dependencias para el correcto funcionamiento del mismo. Estas dependencias se instalan siguiendo la guía propuesta en la asignatura y son las siguientes:
+La instalación del proyecto requiere de ciertas dependencias para el correcto funcionamiento del mismo. Comenzamos con la clonación del proyecto en nuestro equipo con un simple:
+```
+git clone linkproyecto
+```
+Ahora accedemos al proyecto y tenemos que crear el entorno virtual que usaremos con:
+```
+python3 -m venv nombredelentorno
+```
+Accedemos a ese entorno con:
+```
+source nombredelentorno/bin/activate   
+```
+Y con el entorno funcionando podemos instalar los requisitos necesarios para el proyecto (incluidos en el requirements.txt del proyecto)
+Estas dependencias se instalan siguiendo la guía propuesta en la asignatura y son las siguientes :
 
 
 * Django 2.0
