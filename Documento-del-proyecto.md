@@ -399,7 +399,6 @@ Además de esta rama, la que más se usa será la de cabina-develop en la que se
 ***
 
 ### Gestión de la construcción e integración continua 
-![GitHub Logo](https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/GitHub_logo_2013.svg/150px-GitHub_logo_2013.svg.png)
 
 ## **GitHub como herramienta de control de versiones**
 
