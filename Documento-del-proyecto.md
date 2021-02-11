@@ -133,6 +133,50 @@ Y para poder usarse en los templates se recurre a estas líneas:
 	<link href="//fonts.googleapis.com/css?family=Lobster&subset=latin,latin-ext" rel="stylesheet" type="text/css">
 ```
 
+La clase BoothView de views.py se ha actualizado para poder recibir los datos de votaciones adecuadamente
+```
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        vid = kwargs.get('voting_id', 0)
+        user_id = getUsuario(self)
+        listaCenso = listaCensadaIds(user_id)
+        if vid in listaCenso:
+            context['voted'] = checkUsuarioVoto(vid, user_id)
+            v = Vote.objects.create(voting_id=int(vid), voter_id=int(user_id))
+            try:
+                r = mods.get('voting', params={'id': vid})
+
+                # Casting numbers to string to manage in javascript with BigInt
+                # and avoid problems with js and big number conversion
+                for k, v in r[0]['pub_key'].items():
+                    r[0]['pub_key'][k] = str(v)
+
+                    # context['voting'] = json.dumps(r[0])
+                    context['voting'] = r[0]
+            
+            except:
+                raise Http404
+
+            context['KEYBITS'] = settings.KEYBITS
+            if(context['voting']['start_date']):
+                context['voting']['start_date'] = self.format_fecha(context['voting']['start_date'])
+            if(context['voting']['end_date']):
+                context['voting']['end_date'] = self.format_fecha(context['voting']['end_date'])
+
+        return context
+```
+
+Por otra parte para poder comprobar si un usuario ha votado en una votacíon concreta hemos añadido el siguiente código
+
+```
+def checkUsuarioVoto(votacionesId, user_id):
+    a = False
+    numVoto = Vote.objects.filter(voting_id=votacionesId, voter_id=user_id).count()
+    if numVoto != 0:
+        a = True
+    return a    
+
+```
 Como vemos recurrimos al servicio online de bootstrap en lugar de a una copia local con el peligro de que si la página de bootstrap cae este servicio dejará de estar disponible. Inicialmente se pensó en dejar los archivos de bootstrap en el propio código pero codacy lo marcaba como un fallo fatal y por ello no se ha realizado finalmente.
 
 ### Sistema guiado
