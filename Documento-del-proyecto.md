@@ -366,25 +366,20 @@ La siguiente figura no es de nuestro proyecto pero nos permite visualizar de una
 
 ![ImagenDeEjemplo](https://user-images.githubusercontent.com/163561/45906786-497fc380-bdaa-11e8-956d-abcea2f10442.png)
 
+Cabe decir que no se ha usado una imagen de nuestro propio zenhub ya que todas las tareas se encuentran a día de hoy cerradas y no permiten representar de manera real como se ha trabajado.
 
 Para realizar todos los _commits_ se ha usado la plantilla que viene por defecto, en la cual simplemente mediante un comando por consola del tipo: **git commit -m "Funcion y breve descripción"** añadimos el contenido a la rama correspondiente y el _commit_ que lo especifica.
 
 * Ejemplo de _commit_ genérico: https://github.com/EGC-RioTinto-Cabina/decide-M4/commit/be5fa1c4900b7ae57ac3dae59978cc73066e97a5
 
 
-
-
-
-
-
-
 ***
 
 ### Gestión del código fuente
 
-El principal foco de la gestión del código fuente es el respositorio central https://github.com/EGC-RioTinto/decide. En el se centrará todo el código realizado por los miembros de EGC-RioTinto, por lo que es la mayor fuente de conflictos. Para evitar estos conflictos cada grupo dispondrá de una rama en la cuál se subirá el desarrollo individual de los subequipos para su posterior merge a la rama principal. Esta rama principal debe estar lo más actualizada posible para que no se produzcan incongruencias imposibilitando el correcto desarrollo del proyecto.
+M3: El principal foco de la gestión del código fuente es el respositorio central https://github.com/EGC-RioTinto/decide. En el se centrará todo el código realizado por los miembros de EGC-RioTinto, por lo que es la mayor fuente de conflictos. Para evitar estos conflictos cada grupo dispondrá de una rama en la cuál se subirá el desarrollo individual de los subequipos para su posterior merge a la rama principal. Esta rama principal debe estar lo más actualizada posible para que no se produzcan incongruencias imposibilitando el correcto desarrollo del proyecto.
 
-Nuestro repositorio, https://github.com/EGC-RioTinto-Cabina/decide-M4, contendrá todo el código referente al desarrollo de Cabina. En el se creará una rama auxiliar llamada cabina-develop de la cuál dependerán el resto de ramas creadas para cada uno de los incrementos funcionales del sistema. Estas ramas tendrán por nombre la issue a la que se asocian los cambios realizados. 
+Nuestro repositorio, https://github.com/EGC-RioTinto-Cabina/decide-1, contendrá todo el código referente al desarrollo de Cabina. En el se creará una rama auxiliar llamada cabina-develop de la cuál dependerán el resto de ramas creadas para cada uno de los incrementos funcionales del sistema. Estas ramas tendrán por nombre la issue a la que se asocian los cambios realizados. 
 
 Los commits dentro de nuestro repositorio se realizarán cada vez que se considere que aumenta un incremento funcional y estemos seguros de que no tendrá conflictos con cualquier otra parte del sistema. Si se diera algún tipo de conflicto o la detección de un error, este será notificado y se realizará el subsecuente commit para arreglarlo. Los commits deben de seguir la siguiente estructura para que sean debidamente identificados:
 
@@ -392,9 +387,15 @@ Los commits dentro de nuestro repositorio se realizarán cada vez que se conside
 
 * id: Identificador de la Issue asociada al cambio
 * type: tipo de issue, como Feature, Test, Documentation, Fix. 
-* Issue: Nombre de la issue asociada al cambio
+* Issue: Número de la issue asociada al cambio
 * Body: descripción  de los cambios que realizará el commit.
 
+M4: Para este milestone y finalizada nuestra colaboración con otros grupos para el proyecto hemos mantenido un procedimiento similar al anterior a excepción de las partes que involucraban a otros grupos. Es decir, mantenemos una rama principal master que será actualizada bajo tres condiciones:
+* El pull request ha pasado todos los análisis de Travis y Codacy correspondientes.
+* La funcionalidad está completamente finalizada.
+* El resto de miembros del equipo dan su visto bueno.
+
+Además de esta rama, la que más se usa será la de cabina-develop en la que se trabajará todas las funcionalidades en conjunto para controlar el progreso de las mismas y evitar así dañar la rama master. Cada funcionalidad o incremento tendrá su propia branch asociada y cada commit que se realice se hará bajo el modelo anteriormente descrito de id, type, Issue y Body.
 ***
 
 ### Gestión de la construcción e integración continua 
