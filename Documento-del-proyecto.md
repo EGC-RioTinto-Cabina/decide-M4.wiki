@@ -133,7 +133,140 @@ Y para poder usarse en los templates se recurre a estas líneas:
 	<link href="//fonts.googleapis.com/css?family=Lobster&subset=latin,latin-ext" rel="stylesheet" type="text/css">
 ```
 
-Como vemos recurrimos al servicio online de bootstrap en lugar de a una copia local con el peligro de que si la página de bootstrap cae este servicio dejará de estar disponible. Inicialmente se pensó en dejar los archivos de bootstrap en el propio código pero 
+Como vemos recurrimos al servicio online de bootstrap en lugar de a una copia local con el peligro de que si la página de bootstrap cae este servicio dejará de estar disponible. Inicialmente se pensó en dejar los archivos de bootstrap en el propio código pero codacy lo marcaba como un fallo fatal y por ello no se ha realizado finalmente.
+
+### Sistema guiado
+El sistema guiado de votación consiste esencialmente en una facilitación para el usuario a la hora de ejercer su voto. Estas facilidades se traducen en: 
+
+Tablas en las que poder ver las votaciones disponibles:
+
+```
+def ultimasVotaciones():
+	listaVotaciones = []
+	totalVotaciones = Voting.objects.all().filter(end_date__isnull=True).order_by('-start_date')
+	for v in totalVotaciones:
+		listaVotaciones.append(v)
+	return listaVotaciones
+```
+
+Tablas en las que poder ver las votaciones en las que un usuario ha sido censado:
+
+```
+def listaCensadaIds(user_id):
+	listaCensadaIds = []
+	totalListaCensada = Census.objects.all().filter(voter_id=user_id)
+	if totalListaCensada.count() != 0:
+		for c in totalListaCensada:
+			listaCensadaIds.append(c.voting_id)
+
+	return listaCensadaIds
+
+def votacionesPorUsuario(votacionesId, user_id):
+	listaVotaciones = []
+	totalVotaciones = Voting.objects.all().filter(id__in=votacionesId, end_date__isnull=True)
+	for v in totalVotaciones:
+		votos = Vote.objects.filter(voting_id=v.id, voter_id=user_id)
+		if votos.count() == 0:
+			listaVotaciones.append(v)
+	
+	return listaVotaciones
+```
+
+Formulario de Login:
+
+```
+def loginPage(request):
+	    if request.user.is_authenticated:
+		    return redirect('welcome')
+	    else:
+		    if request.method == 'POST':
+			    username = request.POST.get('username')
+			    password = request.POST.get('password')
+
+			    user = authenticate(request, username=username, password=password)
+
+			    if user is not None:
+				    login(request, user)
+				    return redirect('welcome')
+			    else:
+				    messages.info(request, 'Usuario o contraseña incorrectos')
+
+		    context = {}
+		    return render(request, 'booth/login.html', context)
+```
+
+Formulario de Registro:
+
+```
+def registerPage(request):
+	if request.user.is_authenticated:
+		return redirect('welcome')
+	else:
+		form = CrearUsuario()
+		if request.method == 'POST':
+			form = CrearUsuario(request.POST)
+			if form.is_valid():
+				form.save()
+				user = form.cleaned_data.get('username')
+
+				return redirect('login')
+
+		context = {'form':form}
+		return render(request, 'booth/register.html', context)
+
+```
+
+### Peticiones para ser censado
+Estas peticiones consisten en un formulario que cualquier persona registrada en la página puede realizar para que un administrador pueda comprobarlas y decidir si admitir o no tales demandas. Los métodos de los que se vale son los clásicos Create, Show y Delete.
+
+```
+@login_required(login_url='login')
+def deletePeticion(request, pk):
+	if not request.user.is_superuser:
+		return HttpResponseForbidden()
+	else:
+		peticion = PeticionCenso.objects.get(id=pk)
+		if request.method == "POST":
+			peticion.delete()
+			return redirect('peticionCensoAdmin')
+
+	context = {'item':peticion}
+	return render(request, 'booth/deletePeticion.html', context)
+
+def peticionCensoUsuario(request):
+	tienePeticion = restriccionPeticion(request.user.id)
+	if not request.user.is_authenticated:
+		    return redirect('login')
+	else:
+		form = PeticionForm()
+		if request.method == 'POST':
+			form = PeticionForm(request.POST)
+			if tienePeticion == True:
+				messages.error(request, "Tienes una peticion pendiente")
+			else:
+				if form.is_valid():
+					obj = form.save(commit=False)
+					obj.user_id = request.user.id
+					obj.save()
+
+				return redirect('welcome')
+
+	context = {'form':form}
+	return render(request, 'booth/peticionCensoUsuario.html', context)
+
+@login_required(login_url='login')
+def peticionCensoAdmin(request):
+	context = {}
+	if not request.user.is_superuser:
+		return HttpResponseForbidden()
+	else:
+		listaUltimasPeticiones = []
+		listaUltimasPeticiones = ultimasPeticiones()
+		context = {'allPeticiones':listaUltimasPeticiones, 'listaVacia':False}
+		if len(listaUltimasPeticiones) == 0:
+			context['listaVacia'] = True
+		return render(request, "booth/peticionCensoAdmin.html", context)
+```
 
 
 ***
@@ -440,7 +573,7 @@ Para esta entrega pretendemos tener todo el código en la rama "master" de nuest
 
 ## Política de nombrado e identificación de los entregables:
 
-Los nombres de los recursos necesarios siguen un modelo estándar en cuanto sistema de nombrado, pues todos los nombres son tal cual hacen referencia en el formato de la entrega. En nuestro repositorio podrán encontrar la aplicación y la documentación del M3.
+Los nombres de los recursos necesarios siguen un modelo estándar en cuanto sistema de nombrado, pues todos los nombres son tal cual hacen referencia en el formato de la entrega. En nuestro repositorio podrán encontrar la aplicación y la documentación del M4.
 
 _Repositorio GitHub de RioTinto/Cabina:_ **https://github.com/EGC-RioTinto-Cabina/decide-1**
 
@@ -462,15 +595,6 @@ En la entrega deberá aparecer un video en formato "MP4" llamado: **Video_RioTin
 
 
 En cuando a los subapartados del documento del proyecto, todos se llaman igual que en el documento plantilla del proyecto y sus títulos están presentados con tamaños distintos de fuente (más grandes) para diferenciar bien la estructura del documento.
-
-
-***
-
-
-
-
-### Ejercicio de propuesta de cambio
-se presentará un ejercicio con una propuesta concreta de cambio en la que a partir de un cambio que se requiera, se expliquen paso por paso (incluyendo comandos y uso de herramientas) lo que hay que hacer para realizar dicho cambio. Debe ser un ejercicio ilustrativo de todo el proceso de evolución y gestión de la configuración del proyecto. 
 
 ***
 
