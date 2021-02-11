@@ -1,5 +1,5 @@
 # Aclaraciones inciales
-
+* Como puede comprobarse, se ha creado un repositorio nuevo específico para este milestone debido a varios fallos con el anterior. Para ver los enlaces del anterior milestone, puede acceder a la sección [Enlaces de interés](https://github.com/EGC-RioTinto-Cabina/decide-M4/wiki/Portada#enlaces-de-inter%C3%A9s) de la portada.
 ## Resumen ejecutivo
 
 ### Milestone 3: 
