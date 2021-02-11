@@ -11,7 +11,9 @@ Alejandro y David: Se han encargado de modificar el css en general de la página
 
 Elena y Laura: Lectura de json, parseo de fecha y hora de votaciones, implementación de votación de tipo si/no y multirespuestas en la página de cabina. También han creado la página de confirmación de la votación y añadido la traducción de la página.
 
-Álvaro y José Joaquín: Creación de cliente de escritorio en PyCharm utilizando GTK+ 3, colaboración con el desarrollo de la multirespuesta, creación de una ventana "About" del grupo y Documentación.
+Álvaro: Creación de cliente de escritorio en PyCharm utilizando GTK+ 3, colaboración con el desarrollo de la multirespuesta, creación de una ventana "About" del grupo y Documentación.
+
+José Joaquín: Template de un about us y Documentación.
 
 ### Milestone 4:
 
